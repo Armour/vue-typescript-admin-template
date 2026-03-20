@@ -174,7 +174,7 @@ export default class extends mixins(ResizeMixin) {
           }, {
             offset: 0.8,
             color: 'rgba(219, 50, 51, 0)'
-          }], false) as any,
+          }], false),
           shadowColor: 'rgba(0, 0, 0, 0.1)',
           shadowBlur: 10
         },

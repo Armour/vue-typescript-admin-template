@@ -49,9 +49,9 @@ export const register = (req: Request, res: Response) => {
 }
 
 export const login = (req: Request, res: Response) => {
-  const { username } = req.body
+  const { username, password } = req.body
   for (const user of userList) {
-    if (user.username === username) {
+    if (user.username === username && user.password === password) {
       return res.json({
         code: 20000,
         data: {
@@ -61,8 +61,8 @@ export const login = (req: Request, res: Response) => {
     }
   }
   return res.status(400).json({
-    code: 50004,
-    messaege: 'Invalid User'
+    code: 50005,
+    message: 'Invalid Username or Password'
   })
 }
 
@@ -110,7 +110,7 @@ export const getUserByName = (req: Request, res: Response) => {
   }
   return res.status(400).json({
     code: 50004,
-    messaege: 'Invalid User'
+    message: 'Invalid User'
   })
 }
 
@@ -129,7 +129,7 @@ export const updateUser = (req: Request, res: Response) => {
   }
   return res.status(400).json({
     code: 50004,
-    messaege: 'Invalid User'
+    message: 'Invalid User'
   })
 }
 

@@ -3,14 +3,6 @@ import VueI18n from 'vue-i18n'
 
 import { getLanguage } from '@/utils/cookies'
 
-// element-ui built-in lang
-import elementEnLocale from 'element-ui/lib/locale/lang/en'
-import elementZhLocale from 'element-ui/lib/locale/lang/zh-CN'
-import elementEsLocale from 'element-ui/lib/locale/lang/es'
-import elementJaLocale from 'element-ui/lib/locale/lang/ja'
-import elementKoLocale from 'element-ui/lib/locale/lang/ko'
-import elementItLocale from 'element-ui/lib/locale/lang/it'
-
 // User defined lang
 import enLocale from './en'
 import zhLocale from './zh'
@@ -18,6 +10,14 @@ import esLocale from './es'
 import jaLocale from './ja'
 import koLocale from './ko'
 import itLocale from './it'
+
+// element-ui built-in lang
+const elementEnLocale = require('element-ui/lib/locale/lang/en')
+const elementZhLocale = require('element-ui/lib/locale/lang/zh-CN')
+const elementEsLocale = require('element-ui/lib/locale/lang/es')
+const elementJaLocale = require('element-ui/lib/locale/lang/ja')
+const elementKoLocale = require('element-ui/lib/locale/lang/ko')
+const elementItLocale = require('element-ui/lib/locale/lang/it')
 
 Vue.use(VueI18n)
 

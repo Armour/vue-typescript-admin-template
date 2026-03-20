@@ -124,7 +124,7 @@ export default class extends Vue {
       })
       this.setLocalStorage()
     }
-    (e as any).target.value = ''
+    (e.target as HTMLInputElement).value = ''
   }
 
   private toggleTodo(todo: ITodo) {

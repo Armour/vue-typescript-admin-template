@@ -117,7 +117,7 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator'
-import countTo from 'vue-count-to'
+const countTo = require('vue-count-to')
 
 @Component({
   name: 'CountToDemo',
@@ -126,6 +126,10 @@ import countTo from 'vue-count-to'
   }
 })
 export default class extends Vue {
+  $refs!: {
+    count: Vue & { start: () => void, pauseResume: () => void }
+  }
+
   private setStartVal = 0
   private setEndVal = 2017
   private setDuration = 4000
@@ -183,11 +187,11 @@ export default class extends Vue {
   }
 
   private start() {
-    this.$refs.count && (this.$refs.count as any).start()
+    this.$refs.count && this.$refs.count.start()
   }
 
   private pauseResume() {
-    this.$refs.count && (this.$refs.count as any).pauseResume()
+    this.$refs.count && this.$refs.count.pauseResume()
   }
 }
 </script>

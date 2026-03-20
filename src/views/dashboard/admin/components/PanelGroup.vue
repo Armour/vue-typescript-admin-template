@@ -124,7 +124,7 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator'
-import CountTo from 'vue-count-to'
+const CountTo = require('vue-count-to')
 
 @Component({
   name: 'PanelGroup',
