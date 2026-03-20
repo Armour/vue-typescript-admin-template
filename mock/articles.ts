@@ -52,7 +52,7 @@ export const getArticles = (req: Request, res: Response) => {
 }
 
 export const getArticle = (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as { id: string }
   for (const article of articleList) {
     if (article.id.toString() === id) {
       return res.json({
@@ -80,7 +80,7 @@ export const createArticle = (req: Request, res: Response) => {
 }
 
 export const updateArticle = (req: Request, res: Response) => {
-  const { id } = req.params
+  const { id } = req.params as { id: string }
   const { article } = req.body
   for (const v of articleList) {
     if (v.id.toString() === id) {

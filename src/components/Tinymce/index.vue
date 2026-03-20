@@ -175,22 +175,27 @@ export default class extends Vue {
 
   @Watch('language')
   private onLanguageChange() {
-    const tinymceManager = (window as any).tinymce
-    const tinymceInstance = tinymceManager.get(this.id)
-    if (this.fullscreen) {
-      tinymceInstance.execCommand('mceFullScreen')
+    const tinymceManager = (window as Window & { tinymce?: any }).tinymce
+    if (tinymceManager) {
+      const tinymceInstance = tinymceManager.get(this.id)
+      if (this.fullscreen) {
+        tinymceInstance.execCommand('mceFullScreen')
+      }
+      if (tinymceInstance) {
+        tinymceInstance.destroy()
+      }
+      this.$nextTick(() => tinymceManager.init(this.initOptions))
     }
-    if (tinymceInstance) {
-      tinymceInstance.destroy()
-    }
-    this.$nextTick(() => tinymceManager.init(this.initOptions))
   }
 
   private imageSuccessCBK(arr: IUploadObject[]) {
-    const tinymce = (window as any).tinymce.get(this.id)
-    arr.forEach(v => {
-      tinymce.insertContent(`<img class="wscnph" src="${v.url}" >`)
-    })
+    const tinymceManager = (window as Window & { tinymce?: any }).tinymce
+    if (tinymceManager) {
+      const tinymce = tinymceManager.get(this.id)
+      arr.forEach(v => {
+        tinymce.insertContent(`<img class="wscnph" src="${v.url}" >`)
+      })
+    }
   }
 }
 </script>

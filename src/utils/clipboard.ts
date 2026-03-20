@@ -14,10 +14,14 @@ export const clipboardError = () =>
     type: 'error'
   })
 
+interface ClipboardExtended extends Clipboard {
+  onClick: (event: MouseEvent) => void
+}
+
 export const handleClipboard = (text: string, event: MouseEvent) => {
   const clipboard = new Clipboard(event.target as Element, {
     text: () => text
-  })
+  }) as ClipboardExtended
   clipboard.on('success', () => {
     clipboardSuccess()
     clipboard.destroy()
@@ -25,6 +29,6 @@ export const handleClipboard = (text: string, event: MouseEvent) => {
   clipboard.on('error', () => {
     clipboardError()
     clipboard.destroy()
-  });
-  (clipboard as any).onClick(event)
+  })
+  clipboard.onClick(event)
 }

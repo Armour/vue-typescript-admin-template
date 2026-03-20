@@ -31,7 +31,7 @@ export default class extends Vue {
   }
 
   private handleScroll(e: WheelEvent) {
-    const eventDelta = (e as any).wheelDelta || -e.deltaY * 40
+    const eventDelta = (e as WheelEvent & { wheelDelta?: number }).wheelDelta || -e.deltaY * 40
     const scrollWrapper = this.scrollWrapper
     scrollWrapper.scrollLeft = scrollWrapper.scrollLeft + eventDelta / 4
   }

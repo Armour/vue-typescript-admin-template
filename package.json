@@ -30,7 +30,9 @@
     "jsonlint": "^1.6.3",
     "jszip": "^3.6.0",
     "lodash": "^4.17.21",
+    "merge-descriptors": "^2.0.0",
     "morgan": "^1.10.0",
+    "nice-try": "^4.0.2",
     "normalize.css": "^8.0.1",
     "nprogress": "^0.2.0",
     "path-to-regexp": "^6.2.0",
@@ -95,7 +97,6 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^4.3.1",
     "eslint-plugin-vue": "^7.8.0",
-    "fibers": "^5.0.0",
     "lint-staged": "^10.5.4",
     "sass": "^1.32.8",
     "sass-loader": "^10.1.1",
@@ -107,7 +108,7 @@
     "vue-cli-plugin-element": "^1.0.1",
     "vue-cli-plugin-style-resources-loader": "^0.1.5",
     "vue-template-compiler": "^2.6.12",
-    "webpack": "^5.30.0"
+    "webpack": "^4.46.0"
   },
   "bugs": {
     "url": "https://github.com/armour/vue-typescript-admin-template/issues"
