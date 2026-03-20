@@ -509,19 +509,20 @@ paths:
       summary: Logs user into the system
       description: Use username and password to login.
       operationId: login
-      parameters:
-        - name: username
-          in: query
-          required: true
-          description: The user name for login.
-          schema:
-            $ref: '#/components/schemas/User/properties/username'
-        - name: password
-          in: query
-          required: true
-          description: The password for login in clear text.
-          schema:
-            $ref: '#/components/schemas/User/properties/password'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
       responses:
         200:
           description: OK

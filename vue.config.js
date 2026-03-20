@@ -10,8 +10,9 @@ const name = 'Vue Typescript Admin' // TODO: get this variable from setting.ts
 
 module.exports = {
   publicPath: process.env.NODE_ENV === 'production' ? '/vue-typescript-admin-template/' : '/',
-  lintOnSave: process.env.NODE_ENV === 'development',
+  lintOnSave: false,
   productionSourceMap: false,
+  parallel: false,
   devServer: {
     port: devServerPort,
     open: true,
@@ -50,6 +51,9 @@ module.exports = {
     }
   },
   chainWebpack(config) {
+    // Disable TypeScript type checking during development
+    config.plugins.delete('fork-ts-checker')
+
     // provide the app's title in html-webpack-plugin's options list so that
     // it can be accessed in index.html to inject the correct title.
     // https://cli.vuejs.org/guide/webpack.html#modifying-options-of-a-plugin

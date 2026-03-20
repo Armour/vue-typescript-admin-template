@@ -52,6 +52,7 @@
     "vuedraggable": "^2.24.3",
     "vuex": "^3.6.2",
     "vuex-module-decorators": "^1.0.1",
+    "webpack": "^4.47.0",
     "xlsx": "^0.16.9",
     "yamljs": "^0.3.0"
   },
@@ -103,11 +104,11 @@
     "swagger-routes-express": "^3.3.0",
     "ts-jest": "^26.5.4",
     "ts-node-dev": "^1.1.6",
+    "tsx": "^4.21.0",
     "typescript": "4.2.3",
     "vue-cli-plugin-element": "^1.0.1",
     "vue-cli-plugin-style-resources-loader": "^0.1.5",
-    "vue-template-compiler": "^2.6.12",
-    "webpack": "^5.30.0"
+    "vue-template-compiler": "^2.6.12"
   },
   "bugs": {
     "url": "https://github.com/armour/vue-typescript-admin-template/issues"

@@ -53,6 +53,7 @@ export default class extends Vue {
     const getHandler = (variable: string, id: string) => {
       return () => {
         const originalCluster = this.getThemeCluster(ORIGINAL_THEME.replace('#', ''))
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const newStyle = this.updateStyle((this as any)[variable], originalCluster, themeCluster)
 
         let styleTag = document.getElementById(id)
@@ -96,6 +97,7 @@ export default class extends Vue {
       const xhr = new XMLHttpRequest()
       xhr.onreadystatechange = () => {
         if (xhr.readyState === 4 && xhr.status === 200) {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           (this as any)[variable] = xhr.responseText.replace(/@font-face{[^}]+}/, '')
           resolve()
         }

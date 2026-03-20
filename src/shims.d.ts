@@ -19,3 +19,22 @@ declare module 'vue2-dropzone'
 
 // TODO: remove this part after vue-image-crop-upload has its typescript file
 declare module 'vue-image-crop-upload'
+
+interface ElementUI {
+  size: string
+}
+
+declare module 'vue/types/vue' {
+  interface Vue {
+    $ELEMENT: ElementUI
+  }
+}
+
+interface WheelEvent {
+  wheelDelta?: number
+}
+
+interface Window {
+  mozRequestAnimationFrame?: (callback: FrameRequestCallback) => number
+  tinymce: any
+}
