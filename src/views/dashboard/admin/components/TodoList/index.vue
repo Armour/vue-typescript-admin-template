@@ -116,7 +116,8 @@ export default class extends Vue {
   }
 
   private addTodo(e: KeyboardEvent) {
-    const text = (e.target as HTMLInputElement).value
+    const target = e.target as HTMLInputElement
+    const text = target.value
     if (text.trim()) {
       this.todos.push({
         text,
@@ -124,7 +125,7 @@ export default class extends Vue {
       })
       this.setLocalStorage()
     }
-    (e as any).target.value = ''
+    target.value = ''
   }
 
   private toggleTodo(todo: ITodo) {
