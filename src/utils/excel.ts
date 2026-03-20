@@ -214,7 +214,7 @@ export const exportJson2Excel = (header: string[], data: any, filename = 'excel-
   wb.Sheets[wsName] = ws
 
   const wbout = XLSX.write(wb, {
-    bookType: bookType as any,
+    bookType: bookType as 'xlsx' | 'xlsm' | 'xlsb' | 'xls' | 'csv' | 'txt' | 'html' | 'dif' | 'rtf' | 'prn' | 'ods' | 'fods' | 'sylk',
     bookSST: false,
     type: 'binary'
   })

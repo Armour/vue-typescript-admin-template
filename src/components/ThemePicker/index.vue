@@ -53,7 +53,7 @@ export default class extends Vue {
     const getHandler = (variable: string, id: string) => {
       return () => {
         const originalCluster = this.getThemeCluster(ORIGINAL_THEME.replace('#', ''))
-        const newStyle = this.updateStyle((this as any)[variable], originalCluster, themeCluster)
+        const newStyle = this.updateStyle((this as unknown as Record<string, string>)[variable], originalCluster, themeCluster)
 
         let styleTag = document.getElementById(id)
         if (!styleTag) {
@@ -96,7 +96,7 @@ export default class extends Vue {
       const xhr = new XMLHttpRequest()
       xhr.onreadystatechange = () => {
         if (xhr.readyState === 4 && xhr.status === 200) {
-          (this as any)[variable] = xhr.responseText.replace(/@font-face{[^}]+}/, '')
+          (this as unknown as Record<string, string>)[variable] = xhr.responseText.replace(/@font-face{[^}]+}/, '')
           resolve()
         }
       }

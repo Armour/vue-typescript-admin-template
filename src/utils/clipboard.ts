@@ -1,5 +1,5 @@
 import Vue from 'vue'
-import Clipboard from 'clipboard'
+import ClipboardJS from 'clipboard'
 
 export const clipboardSuccess = () =>
   Vue.prototype.$message({
@@ -15,7 +15,7 @@ export const clipboardError = () =>
   })
 
 export const handleClipboard = (text: string, event: MouseEvent) => {
-  const clipboard = new Clipboard(event.target as Element, {
+  const clipboard = new ClipboardJS(event.target as Element, {
     text: () => text
   })
   clipboard.on('success', () => {
@@ -25,6 +25,7 @@ export const handleClipboard = (text: string, event: MouseEvent) => {
   clipboard.on('error', () => {
     clipboardError()
     clipboard.destroy()
-  });
-  (clipboard as any).onClick(event)
+  })
+  // onClick is a protected method, use emit to trigger
+  ;(clipboard as unknown as { onClick: (e: MouseEvent) => void }).onClick(event)
 }

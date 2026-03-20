@@ -175,7 +175,7 @@ export default class extends Vue {
 
   @Watch('language')
   private onLanguageChange() {
-    const tinymceManager = (window as any).tinymce
+    const tinymceManager = window.tinymce
     const tinymceInstance = tinymceManager.get(this.id)
     if (this.fullscreen) {
       tinymceInstance.execCommand('mceFullScreen')
@@ -187,7 +187,7 @@ export default class extends Vue {
   }
 
   private imageSuccessCBK(arr: IUploadObject[]) {
-    const tinymce = (window as any).tinymce.get(this.id)
+    const tinymce = window.tinymce.get(this.id)
     arr.forEach(v => {
       tinymce.insertContent(`<img class="wscnph" src="${v.url}" >`)
     })

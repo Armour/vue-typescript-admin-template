@@ -45,7 +45,7 @@ export default class extends Vue {
   }
 
   private handleSetSize(size: string) {
-    (this as any).$ELEMENT.size = size
+    this.$ELEMENT.size = size as 'medium' | 'small' | 'mini'
     AppModule.SetSize(size)
     this.refreshView()
     this.$message({

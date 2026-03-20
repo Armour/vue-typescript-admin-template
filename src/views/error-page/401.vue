@@ -60,7 +60,7 @@
 
 <script lang="ts">
 import { Component, Vue } from 'vue-property-decorator'
-import errGif from '@/assets/401-images/401.gif'
+const errGif = require('@/assets/401-images/401.gif')
 
 @Component({
   name: 'Page401'

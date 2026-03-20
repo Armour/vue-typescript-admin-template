@@ -149,13 +149,13 @@ export default class extends Vue {
   }
 
   private moveToCurrentTag() {
-    const tags = this.$refs.tag as any[] // TODO: better typescript support for router-link
+    const tags = this.$refs.tag as Vue[] // TODO: better typescript support for router-link
     this.$nextTick(() => {
       for (const tag of tags) {
-        if ((tag.to as ITagView).path === this.$route.path) {
-          (this.$refs.scrollPane as ScrollPane).moveToTarget(tag as any)
+        if (((tag as unknown as { to: ITagView }).to).path === this.$route.path) {
+          (this.$refs.scrollPane as ScrollPane).moveToTarget(tag.$el as HTMLElement)
           // When query is different then update
-          if ((tag.to as ITagView).fullPath !== this.$route.fullPath) {
+          if (((tag as unknown as { to: ITagView }).to).fullPath !== this.$route.fullPath) {
             TagsViewModule.updateVisitedView(this.$route)
           }
           break
