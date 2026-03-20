@@ -6,7 +6,7 @@ const userList: IUserData[] = [
   {
     id: 0,
     username: 'admin',
-    password: 'any',
+    password: '123456',
     name: 'Super Admin',
     avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
     introduction: 'I am a super administrator',
@@ -17,7 +17,7 @@ const userList: IUserData[] = [
   {
     id: 1,
     username: 'editor',
-    password: 'any',
+    password: '123456',
     name: 'Normal Editor',
     avatar: 'https://wpimg.wallstcn.com/f778738c-e4f8-4870-b634-56703b4acafe.gif',
     introduction: 'I am an editor',
@@ -49,9 +49,9 @@ export const register = (req: Request, res: Response) => {
 }
 
 export const login = (req: Request, res: Response) => {
-  const { username } = req.body
+  const { username, password } = req.body
   for (const user of userList) {
-    if (user.username === username) {
+    if (user.username === username && user.password === password) {
       return res.json({
         code: 20000,
         data: {
@@ -61,8 +61,8 @@ export const login = (req: Request, res: Response) => {
     }
   }
   return res.status(400).json({
-    code: 50004,
-    messaege: 'Invalid User'
+    code: 50005,
+    message: 'Username or password is incorrect'
   })
 }
 
@@ -97,7 +97,7 @@ export const getUserInfo = (req: Request, res: Response) => {
 }
 
 export const getUserByName = (req: Request, res: Response) => {
-  const { username } = req.params
+  const { username } = req.params as { username: string }
   for (const user of userList) {
     if (user.username === username) {
       return res.json({
@@ -110,12 +110,12 @@ export const getUserByName = (req: Request, res: Response) => {
   }
   return res.status(400).json({
     code: 50004,
-    messaege: 'Invalid User'
+    message: 'Invalid User'
   })
 }
 
 export const updateUser = (req: Request, res: Response) => {
-  const { username } = req.params
+  const { username } = req.params as { username: string }
   const { user } = req.body
   for (const v of userList) {
     if (v.username === username) {
@@ -129,7 +129,7 @@ export const updateUser = (req: Request, res: Response) => {
   }
   return res.status(400).json({
     code: 50004,
-    messaege: 'Invalid User'
+    message: 'Invalid User'
   })
 }
 
